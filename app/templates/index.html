@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrabble</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<h1>Scrabble</h1>
+
+<div id="app">
+
+  <!-- ── Board column ── -->
+  <div id="board-wrap">
+    <div id="board"></div>
+
+    <div id="rack-section">
+      <div id="rack-label">Your Rack</div>
+      <div id="rack"></div>
+    </div>
+
+    <div id="exchange-banner">
+      Exchange mode: click tiles to select, then confirm.
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:4px;">
+      <button class="btn btn-primary" id="btn-play">Play Word</button>
+      <button class="btn btn-neutral" id="btn-recall">Recall</button>
+      <button class="btn btn-neutral" id="btn-pass">Pass</button>
+      <button class="btn btn-warning" id="btn-exchange">Exchange</button>
+      <button class="btn btn-primary" id="btn-confirm-exchange" style="display:none">Confirm Exchange</button>
+      <button class="btn btn-danger"  id="btn-cancel-exchange"  style="display:none">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ── Side panel ── -->
+  <div id="side-panel">
+
+    <div class="panel-card">
+      <h3>Scores</h3>
+      <div class="score-row you">You: <span id="player-score">0</span></div>
+      <div class="score-row ai" >AI:  <span id="ai-score">0</span></div>
+      <div id="tiles-remaining">Tiles in bag: 100</div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Actions</h3>
+      <button class="btn btn-danger" id="btn-new">New Game</button>
+    </div>
+
+    <div id="message-box" class="panel-card">
+      <h3>Log</h3>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Blank tile modal ── -->
+<div id="blank-modal">
+  <div id="blank-modal-inner">
+    <h2>Choose a letter for your blank tile</h2>
+    <div id="blank-letters"></div>
+  </div>
+</div>
+
+<!-- ── Game over overlay ── -->
+<div id="gameover-overlay">
+  <div id="gameover-card">
+    <h2 id="gameover-title"></h2>
+    <p id="gameover-body"></p>
+    <button class="btn btn-primary" id="btn-new-after">Play Again</button>
+  </div>
+</div>
+
+<script src="/static/js/scrabble.js"></script>
+</body>
+</html>
